@@ -1,0 +1,27 @@
+// Prisma schema for graphql-prisma-orm
+// Tells Prisma to generate a JavaScript/TypeScript client.
+
+// Run `npm run db:generate` after changes to this file.
+// Run `npm run db:push` to sync with the database (no migration history).
+// Run `npm run db:migrate` to create a migration file and apply it.
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["multiSchema"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  schemas  = ["my_test"]
+}
+
+model Car {
+  id    Int    @id @default(autoincrement())
+  make  String @db.VarChar(100)
+  model String @db.VarChar(100)
+  year  Int
+
+  @@map("cars")
+  @@schema("my_test")
+}

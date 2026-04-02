@@ -1,0 +1,36 @@
+{
+  "name": "graphql-prisma-orm",
+  "version": "1.0.0",
+  "description": "GraphQL API for cars backed by PostgreSQL via Prisma ORM",
+  "author": "Praveen GL",
+  "license": "ISC",
+  "type": "commonjs",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "nodemon --watch 'src/**/*.ts' --exec ts-node src/server.ts",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate dev",
+    "db:studio": "prisma studio",
+    "db:init": "ts-node scripts/initDb.ts",
+    "test": "echo \"No tests configured\" && exit 0"
+  },
+  "dependencies": {
+    "@apollo/server": "^5.5.0",
+    "@prisma/client": "^5.22.0",
+    "dotenv": "^16.4.7",
+    "express": "^5.2.1",
+    "graphql": "^16.13.2",
+    "graphql-tag": "^2.12.6"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.0.0",
+    "nodemon": "^3.1.14",
+    "prisma": "^5.22.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.3"
+  }
+}
